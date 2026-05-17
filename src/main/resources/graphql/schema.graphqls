@@ -1,0 +1,21 @@
+scalar JSON
+
+type MnRDetail {
+  id: ID!
+  value: JSON!
+}
+
+input MnRDetailInput {
+  value: String!
+}
+
+type Query {
+  mnRDetail(id: ID!, fields: [String!]): JSON!
+  mnRDetails: [MnRDetail!]!
+}
+
+type Mutation {
+  createMnRDetail(input: MnRDetailInput!): MnRDetail!
+  updateMnRDetail(id: ID!, input: MnRDetailInput!): MnRDetail!
+  deleteMnRDetail(id: ID!): Boolean!
+}
